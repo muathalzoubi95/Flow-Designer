@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>FlowCraft — Design AI Workflows Visually</title>
+    <meta name="description" content="Drag, drop and connect prompt blocks on a beautiful canvas. Compose structured prompts for any AI tool — without writing a single line of glue code." />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body { background: #0a0a0b; }
+      #app-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background:
+          radial-gradient(ellipse 60% 50% at 50% 30%, rgba(139, 92, 246, 0.18), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 70% 70%, rgba(236, 72, 153, 0.10), transparent 70%),
+          #0a0a0b;
+        color: #fff;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        opacity: 1;
+        transition: opacity 450ms ease, visibility 0s linear 450ms;
+      }
+      #app-preloader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #app-preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 30%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 30%, transparent 80%);
+        opacity: 0.4;
+      }
+      .app-preloader__logo {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: app-preloader-pulse 2s ease-in-out infinite;
+        filter: drop-shadow(0 10px 30px rgba(139, 92, 246, 0.4));
+      }
+      .app-preloader__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .app-preloader__bar {
+        position: relative;
+        width: 140px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .app-preloader__bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -40%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+        animation: app-preloader-bar 1.4s ease-in-out infinite;
+      }
+      @keyframes app-preloader-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes app-preloader-ring {
+        0% { transform: scale(0.95); opacity: 0.7; }
+        100% { transform: scale(1.4); opacity: 0; }
+      }
+      @keyframes app-preloader-bar {
+        0% { left: -40%; }
+        100% { left: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-preloader" aria-hidden="true">
+      <div class="app-preloader__logo">
+        <img src="/flowcraft-logo.png" alt="FlowCraft" />
+      </div>
+      <div class="app-preloader__bar"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
